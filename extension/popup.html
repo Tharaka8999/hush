@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Hush Popup Blocker</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 13px/1.4 system-ui, sans-serif; width: 240px; margin: 14px; }
+  h1 { font-size: 14px; margin: 0 0 10px; overflow-wrap: anywhere; }
+  label { display: flex; gap: 8px; align-items: center; }
+  p { margin: 10px 0 0; color: light-dark(#6e6e73, #a1a1a6); }
+</style>
+<h1 id="site">Hush Popup Blocker</h1>
+<label id="choice" hidden><input type="checkbox" id="on"> Block popups on this site</label>
+<p id="status"></p>
+<script src="shared.js"></script>
+<script src="popup.js"></script>
+</html>

@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Hush Popup Blocker",
+  "version": "0.2.0",
+  "description": "Stops sites from opening unwanted windows and tabs when you click.",
+  "minimum_chrome_version": "119",
+  "permissions": [
+    "storage",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Hush Popup Blocker",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true,
+      "js": [
+        "shared-page.js",
+        "page.js"
+      ],
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true,
+      "js": [
+        "shared.js",
+        "content.js"
+      ]
+    }
+  ]
+}
