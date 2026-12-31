@@ -32,7 +32,7 @@ final class AppModel: ObservableObject {
     @Published var updatingList = false
     @Published var listProblem: String?
 
-    private let storage = Storage()
+    private let storage = Storage.current
     private let policy = Policy()
     private let recorder = Recorder()
     private var server: DNSServer?
@@ -42,7 +42,6 @@ final class AppModel: ObservableObject {
 
     init() {
         settings = storage.loadSettings()
-        try? FileManager.default.removeItem(at: storage.flag)
         applyRules()
         system = SystemDNS { Task { @MainActor in AppModel.shared.networkChanged() } }
         let storage = storage
@@ -130,8 +129,9 @@ final class AppModel: ObservableObject {
         state = .stopping
         resume?.cancel()
         policy.setPaused(true)
-        try? FileManager.default.removeItem(at: storage.flag)
-        if !(await overrideGone(within: 4)) {
+        // Only the copy that started the filter may stop it.
+        if server != nil { try? FileManager.default.removeItem(at: storage.flag) }
+        if server != nil, !(await overrideGone(within: 4)) {
             try? await Privileged.remove()
             guard await overrideGone(within: 2) else {
                 problem = "Hush couldn't restore DNS, so it's still passing lookups through unfiltered. Try again, or restart your Mac."

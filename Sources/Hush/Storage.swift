@@ -50,6 +50,16 @@ struct Storage: Sendable {
         try JSONEncoder().encode(settings).write(to: settingsFile, options: .atomic)
     }
 
+    /// Test commands get their own empty folder, so they can't disturb a running copy of Hush.
+    static var current: Storage {
+        #if DEBUG
+        if CommandLine.arguments.contains(where: { $0.hasPrefix("--") }) {
+            return Storage(folder: FileManager.default.temporaryDirectory.appending(path: "hush-\(getpid())", directoryHint: .isDirectory))
+        }
+        #endif
+        return Storage()
+    }
+
     var isMissingList: Bool {
         sources.contains { !FileManager.default.fileExists(atPath: folder.appending(path: $0.file).path) }
     }
