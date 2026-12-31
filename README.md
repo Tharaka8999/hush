@@ -115,3 +115,7 @@ None of these change your Mac's DNS settings or your own Chrome profile.
 Blocklists come from [StevenBlack/hosts](https://github.com/StevenBlack/hosts) and
 [HaGeZi's DNS blocklists](https://github.com/hagezi/dns-blocklists). Hush downloads them directly, and they aren't
 included in this repository.
+
+## License
+
+[MIT](LICENSE). The blocklists have their own licenses.
